@@ -1,0 +1,23 @@
+version: "3.9"
+
+services:
+  backend:
+    build:
+      context: ./backend
+    container_name: real-estate-api
+    ports:
+      - "5000:5000"
+    environment:
+      - PORT=5000
+      - FRONTEND_ORIGIN=http://localhost:5173
+
+  frontend:
+    build:
+      context: ./frontend
+      args:
+        - VITE_API_BASE_URL=http://localhost:5000
+    container_name: real-estate-ui
+    ports:
+      - "5173:80"
+    depends_on:
+      - backend

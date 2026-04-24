@@ -1,0 +1,232 @@
+@import url("https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&family=Plus+Jakarta+Sans:wght@400;600;700&display=swap");
+
+:root {
+  --bg: #fbf7ef;
+  --ink: #1f2a2e;
+  --muted: #5f7178;
+  --card: rgba(255, 255, 255, 0.8);
+  --accent: #007f73;
+  --accent-dark: #03524b;
+  --warning: #bc4b38;
+  --ring: rgba(0, 127, 115, 0.25);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  color: var(--ink);
+  background:
+    radial-gradient(circle at 18% 12%, rgba(255, 176, 72, 0.24), transparent 38%),
+    radial-gradient(circle at 86% 20%, rgba(0, 127, 115, 0.23), transparent 42%),
+    linear-gradient(140deg, #fef9f2, #f0f7f8 48%, #f7f2ea);
+  font-family: "Plus Jakarta Sans", sans-serif;
+}
+
+.page-shell {
+  position: relative;
+  width: min(1200px, 92vw);
+  margin: 2.5rem auto;
+  padding-bottom: 2rem;
+}
+
+.aurora {
+  position: absolute;
+  inset: -6rem 0 auto 0;
+  height: 18rem;
+  border-radius: 999px;
+  background: linear-gradient(90deg, rgba(255, 128, 66, 0.35), rgba(0, 127, 115, 0.25));
+  filter: blur(68px);
+  z-index: -1;
+  animation: drift 9s ease-in-out infinite alternate;
+}
+
+@keyframes drift {
+  from {
+    transform: translateX(-8px);
+  }
+  to {
+    transform: translateX(10px) translateY(8px);
+  }
+}
+
+.hero {
+  margin-bottom: 1.5rem;
+  animation: reveal 0.55s ease;
+}
+
+@keyframes reveal {
+  from {
+    opacity: 0;
+    transform: translateY(18px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.eyebrow {
+  margin-bottom: 0.4rem;
+  font-size: 0.84rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--accent-dark);
+  font-weight: 700;
+}
+
+.hero h1 {
+  margin: 0;
+  font-family: "Space Grotesk", sans-serif;
+  font-size: clamp(1.7rem, 4vw, 3rem);
+  letter-spacing: -0.03em;
+}
+
+.subtitle {
+  max-width: 58ch;
+  margin-top: 0.8rem;
+  color: var(--muted);
+}
+
+.layout-grid {
+  display: grid;
+  grid-template-columns: 1.1fr 0.9fr;
+  gap: 1rem;
+}
+
+.card {
+  background: var(--card);
+  -webkit-backdrop-filter: blur(3px);
+  backdrop-filter: blur(3px);
+  border: 1px solid rgba(31, 42, 46, 0.08);
+  border-radius: 18px;
+  padding: 1.1rem;
+  box-shadow: 0 8px 22px rgba(16, 29, 35, 0.08);
+}
+
+.card h2 {
+  margin-top: 0;
+  font-family: "Space Grotesk", sans-serif;
+}
+
+.prediction-form {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.8rem;
+}
+
+.prediction-form label {
+  display: flex;
+  flex-direction: column;
+  gap: 0.3rem;
+  font-size: 0.88rem;
+  font-weight: 600;
+}
+
+.prediction-form input,
+.prediction-form select {
+  border: 1px solid rgba(31, 42, 46, 0.24);
+  border-radius: 10px;
+  padding: 0.58rem;
+  font: inherit;
+  background: #fff;
+}
+
+.prediction-form input:focus,
+.prediction-form select:focus {
+  outline: 2px solid var(--ring);
+  border-color: var(--accent);
+}
+
+.prediction-form button {
+  grid-column: 1 / -1;
+  border: 0;
+  border-radius: 12px;
+  padding: 0.78rem 1rem;
+  font-weight: 700;
+  font-size: 0.95rem;
+  color: #fff;
+  background: linear-gradient(120deg, #007f73, #095d54);
+  cursor: pointer;
+  transition: transform 140ms ease, box-shadow 140ms ease;
+}
+
+.prediction-form button:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 8px 16px rgba(3, 82, 75, 0.22);
+}
+
+.prediction-form button:disabled {
+  opacity: 0.7;
+  cursor: not-allowed;
+}
+
+.output-card {
+  display: flex;
+  flex-direction: column;
+  gap: 0.9rem;
+}
+
+.result-block {
+  padding: 0.9rem;
+  border-radius: 14px;
+  border: 1px dashed rgba(0, 127, 115, 0.4);
+  background: linear-gradient(150deg, rgba(0, 127, 115, 0.08), rgba(255, 203, 120, 0.11));
+}
+
+.result-label {
+  margin: 0;
+  color: var(--muted);
+}
+
+.result-value {
+  margin: 0.2rem 0 0;
+  font-size: clamp(1.4rem, 4vw, 2rem);
+  font-family: "Space Grotesk", sans-serif;
+}
+
+.metrics-block {
+  border-top: 1px solid rgba(31, 42, 46, 0.15);
+  padding-top: 0.8rem;
+}
+
+.metrics-block h3 {
+  margin: 0 0 0.6rem;
+  font-size: 1rem;
+}
+
+.metrics-block ul {
+  margin: 0;
+  padding-left: 1rem;
+  display: grid;
+  gap: 0.3rem;
+  color: var(--muted);
+}
+
+.error-text {
+  color: var(--warning);
+  font-weight: 600;
+  margin: 0;
+}
+
+.empty-hint {
+  color: var(--muted);
+  margin: 0;
+}
+
+@media (max-width: 980px) {
+  .layout-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .prediction-form {
+    grid-template-columns: 1fr;
+  }
+
+  .page-shell {
+    margin: 1.25rem auto;
+  }
+}

@@ -1,0 +1,22 @@
+# Python
+__pycache__/
+*.py[cod]
+*.pyo
+*.pyd
+*.so
+.venv/
+venv/
+.env
+backend/model/*.joblib
+backend/model/*.json
+backend/reports/
+
+# Node
+node_modules/
+frontend/node_modules/
+frontend/dist/
+
+# OS and IDE
+.DS_Store
+Thumbs.db
+.vscode/

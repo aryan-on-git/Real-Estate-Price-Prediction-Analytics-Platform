@@ -1,0 +1,25 @@
+services:
+  - type: web
+    name: real-estate-api
+    runtime: python
+    rootDir: backend
+    buildCommand: pip install -r requirements.txt
+    startCommand: python train_model.py && gunicorn app:app --bind 0.0.0.0:$PORT
+    envVars:
+      - key: PYTHON_VERSION
+        value: 3.11.9
+      - key: FRONTEND_ORIGIN
+        value: "*"
+
+  - type: static
+    name: real-estate-dashboard
+    rootDir: frontend
+    buildCommand: npm install && npm run build
+    staticPublishPath: dist
+    envVars:
+      - key: VITE_API_BASE_URL
+        value: https://real-estate-api.onrender.com
+    routes:
+      - type: rewrite
+        source: /*
+        destination: /index.html
